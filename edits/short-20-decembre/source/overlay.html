@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:RS;font-weight:100 900;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/RobotoSlab.ttf)}
+@font-face{font-family:DM;font-weight:100 1000;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/DMSans.ttf)}
+:root{--v:#02463A;--r:#E03C39;--p:#F4CDC6}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.abs{position:absolute}.c{left:0;width:1080px;text-align:center}
+/* sous-titres : pastille verte, texte droit */
+#capw{top:1420px}#cap{display:inline-block;padding:14px 34px 18px;border-radius:22px;background:var(--v);color:#fff;font-family:DM;font-weight:700;font-size:56px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+/* titre : bandeau vert pleine largeur */
+#band{left:0;top:1170px;width:1080px;height:340px;background:var(--v);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#band:before{content:"";position:absolute;left:0;right:0;top:14px;border-top:4px dashed rgba(244,205,198,.55)}
+#band:after{content:"";position:absolute;left:0;right:0;bottom:14px;border-top:4px dashed rgba(244,205,198,.55)}
+#h1{left:80px;top:1222px;font-family:DM;font-weight:700;font-size:44px;letter-spacing:7px;color:var(--p)}
+#h2{left:74px;top:1262px;font-family:RS;font-weight:900;font-size:196px;line-height:1.1;color:var(--p)}
+#badge{left:742px;top:1068px;width:270px;height:270px;border-radius:50%;background:var(--r);box-shadow:0 12px 28px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;text-align:center;font-family:DM;font-weight:800;font-size:42px;line-height:1.12;color:#fff}
+/* mots-clés : étiquettes */
+.tag{left:0;width:1080px;text-align:center}
+.tag span{display:inline-block;padding:6px 36px 14px;font-family:RS;font-weight:900;line-height:1.1}
+#d1 span{background:var(--p);color:var(--v);font-size:70px;white-space:nowrap}#d3 span{background:var(--v);color:var(--p);font-size:104px}#d2 span{background:var(--r);color:#fff;font-size:190px;padding:0 44px 16px;white-space:nowrap}
+#d1{top:1560px}#d3{top:1340px}#d2{top:1300px}
+/* cartes adresse et site */
+.card{left:150px;top:1350px;width:780px;box-sizing:border-box;padding:26px 16px 30px;background:var(--p);color:var(--v);border-radius:14px;text-align:center;font-family:RS;font-weight:800;box-shadow:0 12px 28px rgba(0,0,0,.42);border-bottom:10px solid var(--r)}
+#addr{font-size:46px;line-height:1.25;white-space:nowrap}#site{font-size:70px}
+#promo{left:200px;top:1090px;width:680px;border-radius:18px;border:8px solid var(--p);box-shadow:0 22px 48px rgba(0,0,0,.55);box-sizing:border-box}
+#wash{inset:0;background:var(--v)}
+#ban{left:210px;top:600px;width:660px;border-radius:18px;border:8px solid var(--p);box-sizing:border-box;box-shadow:0 20px 46px rgba(0,0,0,.5)}
+#e1{top:480px;font-family:DM;font-weight:700;font-size:54px;letter-spacing:4px;color:#D8B56A}
+#e2{top:1320px;font-family:RS;font-weight:800;font-size:66px;color:var(--p)}
+#e3{top:1450px;font-family:DM;font-weight:700;font-size:58px;color:#fff}
+/* porte du calendrier, plein écran */
+body{perspective:2600px;perspective-origin:50% 50%}
+#door{left:0;top:0;width:1080px;height:1920px;transform-origin:0 50%;backface-visibility:hidden;background:radial-gradient(ellipse at 50% 45%,#0b6a4b 0%,#02463A 62%,#01362c 100%);overflow:hidden}
+#door .frame{position:absolute;inset:44px;border:6px dashed rgba(244,205,198,.7);border-radius:26px}
+#door .gar{position:absolute;left:0;top:0;width:1080px;height:232px;background:url(../assets/img/guirlande.jpg) top center/1080px auto no-repeat;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+#door .t1{position:absolute;left:0;width:1080px;top:400px;text-align:center;font-family:DM;font-weight:700;font-size:58px;letter-spacing:8px;color:#D8B56A}
+#door .t2{position:absolute;left:0;width:1080px;top:1480px;text-align:center;font-family:DM;font-weight:700;font-size:54px;letter-spacing:6px;color:#D8B56A}
+#num{position:absolute;left:0;width:1080px;top:470px;text-align:center;font-family:RS;font-weight:900;font-size:900px;line-height:1;color:var(--p);text-shadow:0 18px 0 rgba(0,0,0,.25)}
+#knob{position:absolute;right:86px;top:930px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1dca0,#b08a3c);box-shadow:0 6px 10px rgba(0,0,0,.4)}
+#dark{position:absolute;inset:0;background:#000;opacity:0}
+#fro{left:330px;top:250px;width:420px;padding:22px;box-sizing:border-box;background:#fff;border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="capw" class="abs c"><span id="cap"></span></div>
+<div class="abs tag" id="d1"><span>SUR LES MOYENNES PIZZAS</span></div><div class="abs tag" id="d3"><span>1 GARNITURE</span></div><div class="abs tag" id="d2"><span>15 $</span></div>
+<img id="promo" class="abs" src="../assets/img/promo.jpg">
+<div id="addr" class="abs card">115, boul. Taché Ouest<br>Montmagny</div><div id="site" class="abs card">peppeetco.com</div>
+<div id="band" class="abs"></div><div id="h1" class="abs">CALENDRIER DE L'AVENT</div><div id="h2" class="abs">Jour 20</div><div id="badge" class="abs">PROMO<br>DU JOUR</div>
+<div class="abs" id="leak" style="inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse at 30% 55%,rgba(255,170,90,.95) 0%,rgba(224,60,57,.75) 38%,rgba(224,60,57,0) 78%)"></div>
+<div id="wash" class="abs"></div><div id="e1" class="abs c">UNE PROMO PAR JOUR</div><img id="ban" class="abs" src="../assets/img/promo.jpg"><div id="e2" class="abs c">jusqu'au 24 décembre</div><div id="e3" class="abs c">peppeetco.com</div>
+<script>
+const G=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const IN=0.0, OUT=4.12, END=17.9, STAMP=0.0, OPEN=0.42, OPENED=0.76;
+const CAPS=[[0, ""], [8.14, "venez en profiter aujourd'hui"], [10.08, "avec la belle neige,"], [11.05, "allez profiter de l'extérieur!"], [12.9, ""], [13.3, "puis on se voit,"], [14.14, "on est ouverts jusqu'à 20 h"], [16.05, "on se voit bientôt la gang!"], [17.28, "bye!"], [17.75, ""]];
+const WIN={d1:[99,99],d3:[99,99],d2:[99,99],promo:[4.35,8.0],addr:[99,99],site:[99,99]};
+const on=(id,t)=>t>=WIN[id][0]&&t<WIN[id][1];
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; if(t>=END-.4) c=''; G('cap').textContent=c; G('cap').style.opacity=c?1:0;
+  // titre : le bandeau se déroule de gauche à droite, puis se referme vers la droite
+  const a=back((t-IN)/.2), b=ease((t-OUT)/.14);
+  G('band').style.opacity=t<IN||b>=1?0:1; G('band').style.transform='translateX('+((1-a)*-1080)+'px) scaleY('+(1-b)+')';
+  {const p=ease((t-IN-.14)/.2),e=G('h1');e.style.opacity=(t<IN+.14?0:p)*(1-cl((t-OUT)/.1));e.style.transform='translateX('+((1-p)*-70)+'px)'}
+  {const p=back((t-IN-.24)/.18),q=ease((t-OUT)/.18),e=G('h2');e.style.transformOrigin='20% 60%';e.style.opacity=(t<IN+.24?0:1)*(1-q);e.style.transform='scale('+((2.2-1.2*p)*(1+.5*q))+')'}
+  {const p=back((t-IN-.62)/.2),q=ease((t-OUT)/.14),e=G('badge');e.style.opacity=t<IN+.62||q>=1?0:1;e.style.transform='rotate('+(18-8*p)+'deg) scale('+((2-p)*(1-q))+')'}
+  // étiquettes : glissent vers le haut
+  for(const [id,r] of [['d1',-3],['d3',2],['d2',-2]]){const e=G(id),o=on(id,t);e.style.opacity=o?1:0;if(o){const p=ease((t-WIN[id][0])/.22);e.style.transform='translateY('+((1-p)*70)+'px) rotate('+r+'deg)';e.style.opacity=p}}
+  for(const [id,r] of [['addr',-2],['site',2]]){const e=G(id),o=on(id,t);e.style.opacity=o?1:0;if(o){const p=ease((t-WIN[id][0])/.24);e.style.transform='translateY('+((1-p)*90)+'px) rotate('+r+'deg)';e.style.opacity=p}}
+  {const e=G('promo'),o=on('promo',t);e.style.opacity=o?1:0;if(o){const p=ease((t-WIN.promo[0])/.3),q=ease((t-WIN.promo[1]+.18)/.18);e.style.transform='translateY('+((1-p)*160)+'px) rotate(-2deg)';e.style.opacity=p*(1-q)}}
+  {const d=t-OUT,v=(d>-.12&&d<.22)?(d<0?(d+.12)/.12:1-d/.22):0;G('leak').style.opacity=v*.9;G('leak').style.transform='scale('+(1.2+v*.5)+')'}
+  G('wash').style.opacity=.94*ease((t-END+.3)/.3);
+  [['e1',.1],['ban',.2],['e2',.5],['e3',.7]].forEach(([id,d])=>{const p=ease((t-END-d)/.3),e=G(id);e.style.opacity=t<END+d?0:p;e.style.transform='translateY('+((1-p)*40)+'px)'});
+};window.setT(0);
+</script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AB;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/ArchivoBlack.ttf)}
+@font-face{font-family:PP;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/Poppins-SemiBold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.sh{text-shadow:0 0 14px rgba(0,0,0,.75),0 3px 4px rgba(0,0,0,.6)}
+#cap{position:absolute;left:0;width:1080px;top:1330px;text-align:center;font-family:PP;font-size:62px;color:#fff;transform:skewX(-10deg)}
+.kw{position:absolute;left:0;width:1080px;text-align:center;font-family:AB;font-size:112px;line-height:1;color:#E03C39;-webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.kw span{display:inline-block;white-space:pre}
+#l1{top:1170px}#l2{top:1290px;font-size:240px}
+#sub{position:absolute;left:0;width:1080px;top:1560px;text-align:center;font-family:PP;font-size:60px;color:#fff;transform:skewX(-10deg)}
+/* hook card */
+#hook{position:absolute;left:150px;top:700px;width:780px;transform-origin:50% 50%}
+#glass{position:absolute;left:-30px;top:-30px;right:-30px;bottom:-30px;border-radius:44px;background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(235,235,235,.26));box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 0 0 2px rgba(255,255,255,.45)}
+#h1{position:relative;text-align:center;font-family:PP;font-size:54px;letter-spacing:6px;color:#fff;transform:skewX(-10deg);padding-top:6px}
+#h2{position:relative;text-align:center;font-family:AB;font-size:172px;line-height:1.02;color:#E03C39;-webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+#h3{position:relative;margin:14px auto 8px;width:max-content;padding:10px 34px;background:#E03C39;border-radius:10px;font-family:PP;font-size:46px;letter-spacing:4px;color:#fff;transform:skewX(-10deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+/* end card */
+#wash{position:absolute;inset:0;background:#02463A}
+#logo{position:absolute;left:290px;top:520px;width:500px}
+#addr{position:absolute;left:190px;top:1130px;width:700px;box-sizing:border-box;padding:28px 10px;background:#E03C39;border:7px solid #fff;border-radius:34px;text-align:center;font-family:PP;font-size:45px;white-space:nowrap;line-height:1.25;color:#fff;transform:skewX(-6deg);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+#site{position:absolute;left:0;width:1080px;top:1420px;text-align:center;font-family:PP;font-size:62px;color:#F4CDC6;transform:skewX(-10deg)}
+</style></head><body>
+<div id="cap" class="sh"></div><div class="kw" id="l1"></div><div class="kw" id="l2"></div><div id="sub" class="sh"></div>
+<div id="hook"><div id="glass"></div><div id="h1" class="sh">PENDANT CE TEMPS</div><div id="h2">EN CUISINE</div><div id="h3">ON SURVEILLE L'ÉQUIPE 👀</div></div>
+<div id="wash"></div><img id="logo" src="../assets/logos/peppe-vertical-rose-rouge.png"><div id="addr">115 Boulevard Taché Ouest<br>à Montmagny</div><div id="site">Peppeetco.com</div>
+<script>
+const HOOK_OUT=2.3, END=6.95, ADDR=7.45, SITE=7.75;
+const CAPS=[[2.3,''],[4.93,"c'est pas ça"],[5.54,"que j'pensais"],[6.25,'']];
+const K=[['l1','ÇA TRAVAILLE',2.53,.035],['l2','FORT',3.19,.05]], SUB=[3.43,'pas mal, hein?'], OUT=4.86;
+const L=[];K.forEach(([id,w,at,st])=>{[...w].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;document.getElementById(id).appendChild(s);L.push([s,at+i*st])})});
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; $('cap').textContent=c;
+  const gone=t>=OUT;
+  L.forEach(([s,at])=>{const p=ease((t-at)/.13);s.style.opacity=gone||t<at?0:1;s.style.transform='translateY('+((1-p)*46)+'px) scale('+(.6+.4*p)+')'});
+  $('sub').textContent=SUB[1];$('sub').style.opacity=(t>=SUB[0]&&!gone)?1:0;
+  const hi=ease(t/.22), ho=cl((t-HOOK_OUT)/.16);
+  $('hook').style.opacity=t>=HOOK_OUT+.16?0:1-ho; $('hook').style.transform='scale('+((.9+.1*hi)*(1+.25*ho))+') rotate('+(-2+2*hi)+'deg)';
+  $('wash').style.opacity=.86*ease((t-END+.25)/.3);
+  const lp=ease((t-END)/.25);$('logo').style.opacity=t<END?0:1;$('logo').style.transform='scale('+(.8+.2*lp)+')';
+  const ap=ease((t-ADDR)/.2);$('addr').style.opacity=t<ADDR?0:1;$('addr').style.transform='skewX(-6deg) translateX('+((1-ap)*-260)+'px)';
+  $('site').style.opacity=t<SITE?0:1;
+};window.setT(0);
+</script></body></html>

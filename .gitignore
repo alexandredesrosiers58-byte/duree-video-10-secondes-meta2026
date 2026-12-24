@@ -1,0 +1,14 @@
+# Fichiers lourds ou régénérables : restent sur le disque, pas dans le dépôt
+.tmp/
+takes/
+node_modules/
+.env
+.env.*
+# Dans edits/ : on ne garde que le dossier source/ de chaque montage
+edits/*
+!edits/short-*/
+edits/short-*/*
+!edits/short-*/source/
+*.mov
+*.mp4
+*.h264

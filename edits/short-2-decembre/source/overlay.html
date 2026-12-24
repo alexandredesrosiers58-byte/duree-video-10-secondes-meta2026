@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AB;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/ArchivoBlack.ttf)}
+@font-face{font-family:PP;font-weight:100 1000;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/DMSans.ttf)}
+@font-face{font-family:PPI;font-weight:100 1000;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/DMSans-Italic.ttf)}
+@font-face{font-family:SC;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/Yellowtail-Regular.ttf)}
+html,body{font-weight:700;margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.abs{position:absolute}.c{left:0;width:1080px;text-align:center}
+.sh{text-shadow:0 0 14px rgba(0,0,0,.85),0 3px 4px rgba(0,0,0,.7)}
+#cap{top:1400px;font-family:PPI;font-size:66px;color:#fff}
+.kw{font-family:AB;line-height:1;color:#E03C39;-webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));white-space:nowrap}
+.kw span{display:inline-block;white-space:pre}
+#hook{left:170px;top:1150px;width:740px;height:400px}
+#glass{inset:0;border-radius:44px;background:linear-gradient(165deg,rgba(255,255,255,.20),rgba(255,255,255,.07));box-shadow:0 16px 44px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.35)}
+.hl{left:0;width:740px;text-align:center;white-space:pre}.hl span{display:inline-block;white-space:pre}
+#h1{top:32px;font-family:PPI;font-size:46px;letter-spacing:4px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#h2{top:96px;font-family:AB;font-size:150px;line-height:1.05;color:#E03C39;-webkit-text-stroke:11px #fff;paint-order:stroke fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#h3{top:252px;font-family:SC;font-weight:400;font-size:88px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#spark{left:610px;top:96px;width:100px;height:100px;background:#fff;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);filter:drop-shadow(0 0 10px #fff)}
+.pz{width:760px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.red{left:190px;top:1340px;width:700px;padding:26px 10px;background:#E03C39;border:7px solid #fff;border-radius:34px;box-shadow:0 12px 26px rgba(0,0,0,.45);font-family:PP;color:#fff;text-align:center;box-sizing:border-box}
+#addr{font-size:45px;line-height:1.25;white-space:nowrap}#site{font-size:68px}
+#promo{left:200px;top:1090px;width:680px;border-radius:26px;border:8px solid #fff;box-shadow:0 22px 48px rgba(0,0,0,.55);box-sizing:border-box}
+#wash{inset:0;background:#02463A}
+#ban{left:210px;top:640px;width:660px;border-radius:26px;border:8px solid #fff;box-sizing:border-box;box-shadow:0 20px 46px rgba(0,0,0,.5)}
+#e1{top:520px;font-family:PP;font-size:54px;letter-spacing:4px;color:#D8B56A}
+#e2{top:1340px;font-family:SC;font-weight:400;font-size:92px;color:#fff}
+#e3{top:1480px;font-family:PPI;font-size:62px;color:#F4CDC6}
+</style></head><body>
+<img class="abs pz" id="pz1" src="../assets/img/pizza-pepperoni.png"><img class="abs pz" id="pz2" src="../assets/img/pizza-saucisse.png">
+<div id="cap" class="abs c sh"></div>
+<div class="abs c kw" id="d1" style="top:1250px;font-size:150px"></div><div class="abs c kw" id="d2" style="top:1410px;font-size:128px"></div>
+<img id="promo" class="abs" src="../assets/img/promo.jpg">
+<div id="addr" class="abs red">115 Boulevard Taché Ouest<br>à Montmagny</div><div id="site" class="abs red">Peppeetco.com</div>
+<div id="hook" class="abs"><div id="glass" class="abs"></div><div class="abs hl" id="h1"></div><div class="abs hl" id="h2"></div><div class="abs hl" id="h3"></div><div id="spark" class="abs"></div></div>
+<div id="wash" class="abs"></div><div id="e1" class="abs c">UNE PROMO PAR JOUR</div><img id="ban" class="abs" src="../assets/img/promo.jpg"><div id="e2" class="abs c">jusqu'au 24 décembre</div><div id="e3" class="abs c">Peppeetco.com</div>
+<script>
+const G=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const HOOK_IN=0.1, HOOK_OUT=2.37, END=16.15;
+const CAPS=[[0,''],[2.43,"du calendrier de l'avent"],[3.64,'chez Pizzeria Péppé & Co'],[4.78,''],[4.89,"et aujourd'hui,"],[5.51,'en ce'],[5.62,''],[10.44,'on vous attend'],[10.91,'chez Pizzeria Péppé & Co'],[12.06,''],[14.31,'ou en ligne sur'],[15.0,'']];
+const KW=[['d1','MERCREDI',5.63,.04],['d2','2 DÉCEMBRE',6.19,.04]];
+const WIN={d1:[5.63,7.16],d2:[6.19,7.16],promo:[7.22,10.38],addr:[12.12,14.25],site:[15.04,16.0]};
+const L=[];KW.forEach(([id,w,at,st])=>{[...w].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;G(id).appendChild(s);L.push([s,at+i*st,id])})});
+const on=(id,t)=>t>=WIN[id][0]&&t<WIN[id][1];
+const HT={h1:"CALENDRIER DE L'AVENT",h2:'JOUR 2',h3:'la fameuse promo'}, HL=[];let seed=9;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(const id in HT){[...HT[id]].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;G(id).appendChild(sp);HL.push({sp,id,a:rnd()*6.283,d:320+rnd()*620,r:(rnd()-.5)*520,dl:rnd()*.07})})}
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; G('cap').textContent=t>=END-.4?'':c;
+  L.forEach(([s,at,id])=>{if(!on(id,t)){s.style.opacity=0;return} const p=ease((t-at)/.13);s.style.opacity=t<at?0:1;s.style.transform='translateY('+((1-p)*46)+'px) scale('+(.6+.4*p)+')'});
+  for(const id of ['addr','site']){const e=G(id);e.style.opacity=on(id,t)?1:0;if(on(id,t)){const p=back((t-WIN[id][0])/.26);e.style.transform='skewX(-6deg) scale('+(.5+.5*p)+')'}}
+  {const e=G('promo'),o=on('promo',t);e.style.opacity=o?1:0;if(o){const p=back((t-WIN.promo[0])/.34),q=ease((t-WIN.promo[1]+.18)/.18);e.style.transform='rotate('+(-9+6*p)+'deg) scale('+((.35+.65*p)*(1-.5*q))+')';e.style.opacity=1-q}}
+  const hi=ease((t-HOOK_IN)/.24), hk=G('hook'), ex=t-HOOK_OUT;
+  hk.style.opacity=t<HOOK_IN?0:1; hk.style.transform='translateX('+((1-hi)*620)+'px) scaleX('+(1+(1-hi)*.5)+')'; hk.style.filter=hi<1?'blur('+((1-hi)*26)+'px)':'none';
+  G('glass').style.opacity=ex>=0?0:1;
+  const sk=cl(1-Math.abs(t-1.2)/.22);G('spark').style.opacity=ex>=0?0:sk;G('spark').style.transform='scale('+(.3+sk*1.1)+') rotate('+(t*140)+'deg)';
+  HL.forEach(o=>{const q=cl((ex-o.dl)/.5), e=1-Math.pow(1-q,2.2), base=o.id==='h2'?'skewX(-10deg) ':'';
+    o.sp.style.transform=ex<0?base:'translate('+(Math.cos(o.a)*o.d*e)+'px,'+(Math.sin(o.a)*o.d*e)+'px) rotate('+(o.r*e)+'deg) scale('+(1-.72*e)+')'; o.sp.style.opacity=ex<0?1:1-Math.pow(q,3)});
+  const pin=ease((t-.05)/.35), pout=ease(ex/.35), k=pin*(1-pout);
+  G('pz1').style.transform='translate('+(-300-520*(1-k))+'px,'+(-260-520*(1-k))+'px) rotate('+(t*7)+'deg)';
+  G('pz2').style.transform='translate('+(620+520*(1-k))+'px,'+(1570+520*(1-k))+'px) rotate('+(-t*7)+'deg)';
+  G('pz1').style.opacity=G('pz2').style.opacity=(t<.05||ex>.36)?0:1;
+  G('wash').style.opacity=.93*ease((t-END+.3)/.3);
+  [['e1',.1],['ban',.2],['e2',.5],['e3',.7]].forEach(([id,d])=>{const p=back((t-END-d)/.28),e=G(id);e.style.opacity=t<END+d?0:1;e.style.transform='scale('+(.75+.25*p)+')'});
+};window.setT(0);
+</script></body></html>

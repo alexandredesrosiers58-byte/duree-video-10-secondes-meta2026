@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AB;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/ArchivoBlack.ttf)}
+@font-face{font-family:PP;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/Poppins-SemiBold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#cap{position:absolute;left:0;width:1080px;top:1290px;text-align:center;font-family:PP,sans-serif;font-weight:600;font-size:62px;color:#fff;transform:skewX(-10deg);
+ text-shadow:0 0 14px rgba(0,0,0,.75),0 3px 4px rgba(0,0,0,.6)}
+.kw{position:absolute;left:0;width:1080px;text-align:center;font-family:AB,Impact,sans-serif;font-size:112px;line-height:1;color:#E03C39;
+ -webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.kw span{display:inline-block;white-space:pre}
+#l1{top:1170px}#l2{top:1290px;font-size:240px}
+#sub{position:absolute;left:0;width:1080px;top:1560px;text-align:center;font-family:PP,sans-serif;font-size:60px;color:#fff;transform:skewX(-10deg);text-shadow:0 0 14px rgba(0,0,0,.75),0 3px 4px rgba(0,0,0,.6)}
+</style></head><body>
+<div id="cap"></div><div class="kw" id="l1"></div><div class="kw" id="l2"></div><div id="sub"></div>
+<script>
+const CAPS=[[0.04,'non mais vous'],[0.44,'me le diriez'],[0.83,'si ça travaillait'],[1.45,'pas fort ici'],[1.94,'hein?'],[2.45,''],[4.93,"c'est pas ça"],[5.54,"que j'pensais"]];
+const K=[['l1','ÇA TRAVAILLE',2.53,.035],['l2','FORT',3.19,.05]], SUB=[3.43,'pas mal, hein?'], OUT=4.86;
+const L=[];K.forEach(([id,w,at,st])=>{[...w].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;document.getElementById(id).appendChild(s);L.push([s,at+i*st])})});
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; document.getElementById('cap').textContent=c;
+  const gone=t>=OUT;
+  L.forEach(([s,at])=>{const p=ease((t-at)/.13);s.style.opacity=gone||t<at?0:1;s.style.transform='translateY('+((1-p)*46)+'px) scale('+(.6+.4*p)+')'});
+  const sb=document.getElementById('sub');sb.textContent=SUB[1];sb.style.opacity=(t>=SUB[0]&&!gone)?1:0;
+};window.setT(0);
+</script></body></html>

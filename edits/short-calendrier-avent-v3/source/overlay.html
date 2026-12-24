@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AB;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/ArchivoBlack.ttf)}
+@font-face{font-family:PP;font-weight:100 1000;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/DMSans.ttf)}
+@font-face{font-family:PPI;font-weight:100 1000;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/DMSans-Italic.ttf)}
+@font-face{font-family:SC;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/Yellowtail-Regular.ttf)}
+html,body{font-weight:700;margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.abs{position:absolute}.c{left:0;width:1080px;text-align:center}
+.sh{text-shadow:0 0 14px rgba(0,0,0,.85),0 3px 4px rgba(0,0,0,.7)}
+#cap{top:1545px;font-family:PPI;font-size:68px;color:#fff}
+.kw{font-family:AB;line-height:1;color:#E03C39;-webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));white-space:nowrap}
+.kw span{display:inline-block;white-space:pre}
+.script{font-family:SC;font-size:96px;color:#fff;font-weight:400}
+#hook{left:170px;top:1150px;width:740px;height:400px}
+#glass{inset:0;border-radius:44px;background:linear-gradient(165deg,rgba(255,255,255,.20),rgba(255,255,255,.07));box-shadow:0 16px 44px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.35)}
+.hl{left:0;width:740px;text-align:center;white-space:pre}.hl span{display:inline-block;white-space:pre}
+#h1{top:30px;font-family:PPI;font-size:50px;letter-spacing:5px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#h2{top:104px;font-family:AB;font-size:118px;line-height:1.05;color:#E03C39;-webkit-text-stroke:11px #fff;paint-order:stroke fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#h3{top:256px;font-family:SC;font-weight:400;font-size:84px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#spark{left:610px;top:92px;width:100px;height:100px;background:#fff;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);filter:drop-shadow(0 0 10px #fff)}
+.pz{width:760px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.red{left:190px;top:1330px;width:700px;padding:26px 10px;font-size:66px;background:#E03C39;border:7px solid #fff;border-radius:34px;box-shadow:0 12px 26px rgba(0,0,0,.45);font-family:PP;color:#fff;text-align:center;box-sizing:border-box}
+</style></head><body>
+<img class="abs pz" id="pz1" src="../assets/img/pizza-pepperoni.png"><img class="abs pz" id="pz2" src="../assets/img/pizza-saucisse.png">
+<div id="cap" class="abs c sh"></div>
+<div class="abs c kw" id="o1" style="top:1300px;font-size:190px"></div>
+<div class="abs c kw" id="p1" style="top:1210px;font-size:130px"></div><div class="abs c kw" id="p2" style="top:1350px;font-size:158px"></div>
+<div class="abs c kw" id="j1" style="top:1270px;font-size:120px"></div><div class="abs c script sh" id="j2" style="top:1410px">inclusivement</div>
+<div class="abs c kw" id="c1" style="top:1240px;font-size:122px"></div><div class="abs c kw" id="c2" style="top:1380px;font-size:122px"></div>
+<div class="abs c kw" id="d1" style="top:1220px;font-size:180px"></div><div class="abs c kw" id="d2" style="top:1410px;font-size:180px"></div>
+<div id="fb" class="abs red">page Facebook</div><div id="ig" class="abs red">compte Instagram</div>
+<div id="hook" class="abs"><div id="glass" class="abs"></div><div class="abs hl" id="h1"></div><div class="abs hl" id="h2"></div><div class="abs hl" id="h3"></div><div id="spark" class="abs"></div></div>
+<script>
+const G=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const HOOK_IN=0.1, HOOK_OUT=2.64;
+const CAPS=[[0,''],[2.72,"c'est-tu genre"],[3.29,'une promo'],[3.74,'pour tout le mois'],[4.22,'de décembre?'],[4.68,''],[8.61,"c'est le"],[9.0,''],[10.37,'oui, on jouait'],[11.36,'à des petits jeux'],[12.53,'hein mon amour?'],[13.5,''],[13.73,'oui!'],[14.23,'bravo, on applaudit!'],[15.6,''],[16.07,'bravo!'],[16.70,'oui!'],[17.14,'manquez pas ça!'],[18.12,''],[19.18,'sur notre'],[19.78,'']];
+const KW=[['o1','OH NON!',4.70,.04],['p1','UNE PROMO',5.37,.035],['p2','PAR JOUR!',6.00,.04],['j1',"JUSQU'AU 24",6.87,.035],['c1','CALENDRIER',9.03,.035],['c2',"DE L'AVENT 🎄",9.63,.035],['d1','DEMAIN',18.17,.04],['d2','DÈS 8 H',18.67,.04]];
+const WIN={o1:[4.70,5.34],p1:[5.37,6.84],p2:[6.00,6.84],j1:[6.87,8.58],j2:[7.71,8.58],c1:[9.03,10.34],c2:[9.63,10.34],d1:[18.17,19.15],d2:[18.67,19.15],fb:[19.81,20.66],ig:[20.92,22.7]};
+const L=[];KW.forEach(([id,w,at,st])=>{[...w].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;G(id).appendChild(s);L.push([s,at+i*st,id])})});
+const on=(id,t)=>t>=WIN[id][0]&&t<WIN[id][1];
+const HT={h1:'PROMO DU MOIS DE',h2:'DÉCEMBRE',h3:"qu'est-ce que c'est ça?"}, HL=[];let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(const id in HT){[...HT[id]].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;G(id).appendChild(sp);HL.push({sp,id,a:rnd()*6.283,d:320+rnd()*620,r:(rnd()-.5)*520,dl:rnd()*.07})})}
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; G('cap').textContent=c;
+  L.forEach(([s,at,id])=>{if(!on(id,t)){s.style.opacity=0;return} const p=ease((t-at)/.13);s.style.opacity=t<at?0:1;s.style.transform='translateY('+((1-p)*46)+'px) scale('+(.6+.4*p)+')'});
+  G('j2').style.opacity=on('j2',t)?1:0;
+  for(const id of ['fb','ig']){const e=G(id);e.style.opacity=on(id,t)?1:0;if(on(id,t)){const p=back((t-WIN[id][0])/.26);e.style.transform='skewX(-6deg) scale('+(.5+.5*p)+')'}}
+  const hi=ease((t-HOOK_IN)/.24), hk=G('hook'), ex=t-HOOK_OUT;
+  hk.style.opacity=t<HOOK_IN?0:1; hk.style.transform='translateX('+((1-hi)*620)+'px) scaleX('+(1+(1-hi)*.5)+')'; hk.style.filter=hi<1?'blur('+((1-hi)*26)+'px)':'none';
+  G('glass').style.opacity=ex>=0?0:1;
+  const sk=cl(1-Math.abs(t-1.3)/.22);G('spark').style.opacity=ex>=0?0:sk;G('spark').style.transform='scale('+(.3+sk*1.1)+') rotate('+(t*140)+'deg)';
+  HL.forEach(o=>{const q=cl((ex-o.dl)/.5), e=1-Math.pow(1-q,2.2), base=o.id==='h2'?'skewX(-10deg) ':'';
+    o.sp.style.transform=ex<0?base:'translate('+(Math.cos(o.a)*o.d*e)+'px,'+(Math.sin(o.a)*o.d*e)+'px) rotate('+(o.r*e)+'deg) scale('+(1-.72*e)+')'; o.sp.style.opacity=ex<0?1:1-Math.pow(q,3)});
+  const pin=ease((t-.05)/.35), pout=ease(ex/.35), k=pin*(1-pout);
+  G('pz1').style.transform='translate('+(-300-520*(1-k))+'px,'+(-260-520*(1-k))+'px) rotate('+(t*7)+'deg)';
+  G('pz2').style.transform='translate('+(620+520*(1-k))+'px,'+(1570+520*(1-k))+'px) rotate('+(-t*7)+'deg)';
+  G('pz1').style.opacity=G('pz2').style.opacity=(t<.05||ex>.36)?0:1;
+};window.setT(0);
+</script></body></html>

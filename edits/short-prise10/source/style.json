@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "peppe",
+  "creator": {
+    "name": "Pizzeria Péppé & Co",
+    "handle": "@peppeetco",
+    "lang": "fr",
+    "niche": "Pizzeria à Montmagny : nouveautés du menu, dégustations, traiteur"
+  },
+  "colors": {
+    "paper": "#F4CDC6",
+    "ink": "#02463A",
+    "accent": "#E03C39",
+    "onAccent": "#FFFFFF"
+  },
+  "font": {
+    "family": "Poppins"
+  },
+  "display": {
+    "font": "Archivo Black",
+    "weight": 400,
+    "text": "Poppins",
+    "flat": true
+  },
+  "paper": {
+    "bg": "flat",
+    "grain": 0
+  },
+  "layout": {
+    "seam": 0
+  },
+  "captions": {
+    "style": "band",
+    "bg": "none",
+    "font": "Poppins",
+    "weight": 600,
+    "size": 46,
+    "maxWords": 3,
+    "color": "#FFFFFF",
+    "hi": "#FFFFFF",
+    "shadow": true
+  },
+  "cuts": "hard",
+  "pace": {
+    "speed": 1.0
+  },
+  "visual": "mix",
+  "grade": true,
+  "mix": {
+    "music": -34,
+    "duck": 0.5
+  },
+  "notes": [
+    "NOUVEAU STYLE (3 déc. 2026) : ne plus reproduire le montage de l'ancien vidéaste. Interdits : panneau en verre dépoli, lettres qui éclatent, photos détourées dans les coins, étoile de reflet, gros mots rouges italiques à contour blanc, ligne en police script, sous-titres blancs italiques sans fond, cartes rouges à bordure blanche.",
+    "Titre : bandeau Vert Romarin pleine largeur qui se déroule de gauche à droite, surtitre DM Sans espacé et titre Roboto Slab 900 en Rose Prosciutto, pastille ronde Rouge Marinara. Sortie par volet, sans explosion.",
+    "Mots-clés : étiquettes Roboto Slab 900 droites, rose sur vert ou vert sur rose, légèrement inclinées, qui glissent vers le haut.",
+    "Sous-titres : DM Sans 700 droit, blanc sur pastille Vert Romarin.",
+    "Cartes adresse et site : fond Rose Prosciutto, texte Vert Romarin en Roboto Slab, liseré rouge en bas.",
+    "Gabarit de référence : styles/peppe/gabarit-nouveau-style.html. Couleurs de la prise conservées (grade: false).",
+    "Caméra plein écran ; alterner deux tailles de plan aux changements de phrase ; aucun clic ni whoosh sur les entrées de texte.",
+    "Son : 4 effets au maximum par vidéo, discrets (coup sur le chiffre, souffle de la porte, un son sur l'image de la promo, grelots doux à la fin). Dix effets ont été jugés exagérés. Les sons doivent avoir des médiums (audibles sur téléphone).",
+    "Pas de porte de calendrier ni d'animation plein écran au début (refusée le 3 déc. : trop grosse). Ouverture = bandeau vert « Jour N » dès la première image, visible environ 2 s, puis zoom sec.",
+    "Prises où la personne bouge (pâte, gestes) : ne pas retirer les silences (tighten sentence/comma/word à 3), sinon sauts d'image. Zooms seulement au début d'une phrase, deux ou trois par vidéo.",
+    "Export (demandé le 4 déc.) : toujours 1080 × 1920, 30 i/s, H.264, débit élevé (viser environ 20 Mbit/s vidéo, audio AAC 256 kbit/s). Ne jamais livrer de version allégée sauf demande.",
+    "Test « mot à mot lumineux » du 6 déc. REFUSÉ en entier : pas de sous-titres mot à mot à halo, pas de fond flouté, pas de poussée continue de caméra, pas de plans de pizzas plein écran, pas de bouton cliqué. Le style du calendrier reste le bandeau vert.",
+    "À GARDER (adoré le 6 déc.) : la transition après « jour numéro N » = éclair de lumière orangé-rouge (dégradé radial #FFAA5A vers #E03C39, mode screen, montée 0,12 s, descente 0,22 s, léger grossissement) posé pile sur une coupe sèche vers un autre cadrage. L'utiliser dans chaque vidéo du calendrier au moment où le bandeau « Jour N » se referme. Une seule fois par vidéo."
+  ]
+}

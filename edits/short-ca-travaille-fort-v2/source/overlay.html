@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AB;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/ArchivoBlack.ttf)}
+@font-face{font-family:PP;src:url(file:///home/user/.claude/skills/short-editing/engine/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:SC;src:url(file:///home/user/video-agent/styles/peppe/assets/fonts/Yellowtail-Regular.ttf)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.sh{text-shadow:0 0 14px rgba(0,0,0,.75),0 3px 4px rgba(0,0,0,.6)}
+#cap{position:absolute;left:0;width:1080px;top:1330px;text-align:center;font-family:PP;font-size:62px;color:#fff;transform:skewX(-10deg)}
+.kw{position:absolute;left:0;width:1080px;text-align:center;font-family:AB;font-size:112px;line-height:1;color:#E03C39;-webkit-text-stroke:14px #fff;paint-order:stroke fill;transform:skewX(-10deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.kw span{display:inline-block;white-space:pre}
+#l1{top:1170px}#l2{top:1290px;font-size:240px}
+#sub{position:absolute;left:0;width:1080px;top:1560px;text-align:center;font-family:SC;font-size:86px;color:#fff}
+#hook{position:absolute;left:170px;top:870px;width:740px;height:400px}
+#glass{position:absolute;inset:0;border-radius:44px;background:linear-gradient(165deg,rgba(255,255,255,.20),rgba(255,255,255,.07));box-shadow:0 16px 44px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.35)}
+.hl{position:absolute;left:0;width:740px;text-align:center;white-space:pre}
+.hl span{display:inline-block;white-space:pre}
+#h1{top:34px;font-family:PP;font-size:50px;letter-spacing:5px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#h2{top:108px;font-family:AB;font-size:104px;line-height:1.05;color:#E03C39;-webkit-text-stroke:11px #fff;paint-order:stroke fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#h3{top:250px;font-family:SC;font-size:92px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#spark{position:absolute;left:590px;top:96px;width:100px;height:100px;background:#fff;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);filter:drop-shadow(0 0 10px #fff)}
+#wash{position:absolute;inset:0;background:#02463A}
+#logo{position:absolute;left:290px;top:520px;width:500px}
+#addr{position:absolute;left:190px;top:1130px;width:700px;box-sizing:border-box;padding:28px 10px;background:#E03C39;border:7px solid #fff;border-radius:34px;text-align:center;font-family:PP;font-size:45px;white-space:nowrap;line-height:1.25;color:#fff;transform:skewX(-6deg);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+#site{position:absolute;left:0;width:1080px;top:1420px;text-align:center;font-family:PP;font-size:62px;color:#F4CDC6;transform:skewX(-10deg)}
+</style></head><body>
+<div id="cap" class="sh"></div><div class="kw" id="l1"></div><div class="kw" id="l2"></div><div id="sub" class="sh"></div>
+<div id="hook"><div id="glass"></div><div class="hl" id="h1"></div><div class="hl" id="h2"></div><div class="hl" id="h3"></div><div id="spark"></div></div>
+<div id="wash"></div><img id="logo" src="../assets/logos/peppe-vertical-rose-rouge.png"><div id="addr">115 Boulevard Taché Ouest<br>à Montmagny</div><div id="site">Peppeetco.com</div>
+<script>
+const HOOK_IN=0.1, HOOK_OUT=2.1, END=6.95, ADDR=7.45, SITE=7.75;
+const CAPS=[[0,''],[4.93,"c'est ça"],[5.6,"j'pensais"],[6.25,'']];
+const K=[['l1','ÇA TRAVAILLE',2.53,.035],['l2','FORT',3.19,.05]], SUB=[3.43,'pas mal, hein?'], OUT=4.86;
+const G=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+const HT={h1:'PENDANT CE TEMPS',h2:'EN CUISINE',h3:"on surveille l'équipe"}, HL=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(const id in HT){[...HT[id]].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch;G(id).appendChild(sp);HL.push({sp,id,a:rnd()*6.283,d:320+rnd()*620,r:(rnd()-.5)*520,dl:rnd()*.07})})}
+const L=[];K.forEach(([id,w,at,st])=>{[...w].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;G(id).appendChild(s);L.push([s,at+i*st])})});
+window.setT=t=>{
+  let c='';for(const [a,w] of CAPS) if(t>=a) c=w; G('cap').textContent=c;
+  const gone=t>=OUT;
+  L.forEach(([s,at])=>{const p=ease((t-at)/.13);s.style.opacity=gone||t<at?0:1;s.style.transform='translateY('+((1-p)*46)+'px) scale('+(.6+.4*p)+')'});
+  G('sub').textContent=SUB[1];G('sub').style.opacity=(t>=SUB[0]&&!gone)?1:0;
+  const hi=ease((t-HOOK_IN)/.24), hk=G('hook'), ex=t-HOOK_OUT;
+  hk.style.opacity=t<HOOK_IN?0:1; hk.style.transform='translateX('+((1-hi)*620)+'px) scaleX('+(1+(1-hi)*.5)+')'; hk.style.filter=hi<1?'blur('+((1-hi)*26)+'px)':'none';
+  G('glass').style.opacity=ex>=0?0:1;
+  const sk=cl(1-Math.abs(t-1.25)/.22);G('spark').style.opacity=ex>=0?0:sk;G('spark').style.transform='scale('+(.3+sk*1.1)+') rotate('+(t*140)+'deg)';
+  HL.forEach(o=>{const q=cl((ex-o.dl)/.5), e=1-Math.pow(1-q,2.2), base=o.id!=='h3'?'skewX(-10deg) ':'';
+    o.sp.style.transform=ex<0?base:'translate('+(Math.cos(o.a)*o.d*e)+'px,'+(Math.sin(o.a)*o.d*e)+'px) rotate('+(o.r*e)+'deg) scale('+(1-.72*e)+')'; o.sp.style.opacity=ex<0?1:1-Math.pow(q,3)});
+  G('wash').style.opacity=.86*ease((t-END+.25)/.3);
+  const lp=ease((t-END)/.25);G('logo').style.opacity=t<END?0:1;G('logo').style.transform='scale('+(.8+.2*lp)+')';
+  const ap=ease((t-ADDR)/.2);G('addr').style.opacity=t<ADDR?0:1;G('addr').style.transform='skewX(-6deg) translateX('+((1-ap)*-260)+'px)';
+  G('site').style.opacity=t<SITE?0:1;
+};window.setT(0);
+</script></body></html>
